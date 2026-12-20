@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masha Pechenova — Diseño gráfico y dirección de arte</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg style="display:none"><symbol id="arrow" viewBox="0 0 32 32"><path d="M2 16h27M17 4l12 12-12 12" fill="none" stroke="currentColor" stroke-width="2"/></symbol></svg>
+<main>
+<header>
+<span class="job">Diseñadora gráfica <span>y directora de arte</span></span>
+<span class="clock">Madrid, ES &nbsp; <time></time></span>
+<nav><button id="index"><i></i>Índice</button><button id="about">Sobre mí <svg class="up"><use href="#arrow"/></svg></button></nav>
+</header>
+<div class="brand">
+  <h1>Masha Pechenova</h1>
+  <svg id="mark" viewBox="-50 -50 100 100" aria-hidden="true">
+    <g transform="rotate(12) scale(.94)">
+      <circle r="4"/>
+      <path id="petal" d="M0 0C-12-9-24-24-18-37C-12-50 9-49 14-36C19-23 8-7 0 0Z"/>
+      <use href="#petal" transform="rotate(90)"/>
+      <use href="#petal" transform="rotate(180)"/>
+      <use href="#petal" transform="rotate(270)"/>
+    </g>
+  </svg>
+</div>
+<button id="cover"><img id="photo" src="assets/11.webp" fetchpriority="high" alt=""><span><svg class="up"><use href="#arrow"/></svg></span></button>
+<footer>
+<button id="caption" aria-live="polite"></button>
+<div id="strip"></div>
+<div class="controls"><button aria-label="Anterior" id="prev"><svg><use href="#arrow"/></svg></button><span id="counter"></span><button aria-label="Siguiente" id="next"><svg><use href="#arrow"/></svg></button></div>
+</footer>
+</main>
+<dialog aria-labelledby="heading"><header><b id="heading"></b><button id="close">Cerrar &nbsp; ✕</button></header><article></article></dialog>
+</body></html>

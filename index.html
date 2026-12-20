@@ -5,23 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Masha Pechenova — Diseño gráfico y dirección de arte</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="galeria.css">
 <script defer src="app.js"></script>
+<script defer src="galeria.js"></script>
 </head>
 <body>
 <svg style="display:none"><symbol id="arrow" viewBox="0 0 32 32"><path d="M2 16h27M17 4l12 12-12 12" fill="none" stroke="currentColor" stroke-width="2"/></symbol></svg>
 <main>
 <header>
-<span class="job">Diseñadora gráfica <span>y directora de arte</span></span>
+<h1>Masha Pechenova</h1>
+<span class="role">Diseñadora gráfica<br>y directora de arte</span>
 <span class="clock">Madrid, ES &nbsp; <time></time></span>
 <nav><button id="index"><i></i>Índice</button><button id="about">Sobre mí <svg class="up"><use href="#arrow"/></svg></button></nav>
 </header>
-<div class="brand"><h1>Masha Pechenova</h1><svg id="mark" viewBox="-50 -50 100 100" aria-hidden="true"></svg></div>
-<button id="cover"><img id="photo" src="assets/11.webp" fetchpriority="high" alt=""><span><svg class="up"><use href="#arrow"/></svg></span></button>
-<footer>
+
+<div id="cover" role="group" aria-label="Proyectos"></div>
+<div class="selection">
+<button aria-label="Anterior" id="prev"><svg><use href="#arrow"/></svg></button>
 <button id="caption" aria-live="polite"></button>
-<div id="strip"></div>
-<div class="controls"><button aria-label="Anterior" id="prev"><svg><use href="#arrow"/></svg></button><span id="counter"></span><button aria-label="Siguiente" id="next"><svg><use href="#arrow"/></svg></button></div>
-</footer>
+<button aria-label="Siguiente" id="next"><svg><use href="#arrow"/></svg></button>
+</div>
+<footer><span>Proyectos &nbsp; <span id="counter"></span></span><div id="strip"></div><span>← &nbsp; Arrastra &nbsp; →</span></footer>
 </main>
 <dialog aria-labelledby="heading"><header><b id="heading"></b><button id="close">Cerrar &nbsp; ✕</button></header><article></article></dialog>
 </body></html>

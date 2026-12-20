@@ -23,13 +23,14 @@ function fit(){
   const title=$('h1')
   title.style.transform='scaleX('+($('.brand').clientWidth*.888/title.offsetWidth)+')'
 }
-fit()
-window.addEventListener('resize',fit)
+if(photo){
+  fit()
+  window.addEventListener('resize',fit)
+}
 const clock=new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',timeStyle:'medium'})
 function tick(){ $('time').textContent=clock.format(new Date()) }
 tick()
 setInterval(tick,1000)
-$('#mark').innerHTML=Array.from({length:12},(_,i)=>'<ellipse rx="8" ry="27" cy="-23" transform="rotate('+30*i+')"/>').join('')
 projects.forEach((p,i)=>{
   const button=document.createElement('button')
   button.innerHTML='<img src="'+asset('t'+p.cover)+'" alt="'+p.name+'">'
@@ -39,14 +40,18 @@ projects.forEach((p,i)=>{
 function select(i){
   const n=projects.length
   const changed=i!==current
-  if(changed) angle+=i>current?75:-75
   current=(i+n)%n
   const p=projects[current]
-  $('#mark').style.transform='rotate('+angle+'deg)'
-  photo.src=asset(p.cover)
-  photo.style.objectPosition='50% '+(p.y??50)+'%'
-  if(!reduced.matches && changed) photo.animate([{opacity:.55,scale:1.04},{opacity:1,scale:1}],{duration:480,easing:'ease-out'})
-  cover.setAttribute('aria-label','Ver proyecto '+p.name)
+  if(photo){
+    if(changed) angle+=i>current?75:-75
+    $('#mark').style.transform='rotate('+angle+'deg)'
+    photo.src=asset(p.cover)
+    photo.style.objectPosition='50% '+(p.y??50)+'%'
+    if(!reduced.matches && changed) photo.animate([{opacity:.55,scale:1.04},{opacity:1,scale:1}],{duration:480,easing:'ease-out'})
+    cover.setAttribute('aria-label','Ver proyecto '+p.name)
+  }else{
+    cover.dispatchEvent(new CustomEvent('selection',{detail:i}))
+  }
   $('#caption').innerHTML='<b>'+p.name+'</b><small>'+p.work+'</small>'
   $('#counter').textContent=number(current+1)+' / '+number(n)
   Array.from($('#strip').children).forEach((el,j)=>el.setAttribute('aria-current',j===current))
@@ -59,11 +64,14 @@ document.onkeydown=e=>{
   if(e.key==='ArrowRight')select(current+1)
   if(e.key==='ArrowLeft')select(current-1)
 }
+if(photo){
 let start,swiped=false
 cover.onpointerdown=e=>{start=e.clientX; swiped=false;cover.setPointerCapture(e.pointerId)}
 cover.onpointerup=e=>{
   const delta=start-e.clientX
   if(Math.abs(delta)>45){swiped=true;select(current+Math.sign(delta))}
+}
+cover.onclick=e=>{if(!swiped||!e.detail)detail(current)}
 }
 function show(title,html){
   $('#heading').textContent=title
@@ -80,7 +88,6 @@ function detail(i){
   show('Proyecto '+number(current+1)+' / '+number(projects.length),'<h2>'+p.name+'</h2><p>'+p.text+'</p>'+p.work+'<br>'+p.credit+'<br><br>'+images+'<button class="forward">Siguiente · '+projects[next].name+' ↗</button>')
   $('.forward').onclick=()=>detail(next)
 }
-cover.onclick=e=>{if(!swiped||!e.detail)detail(current)}
 $('#caption').onclick=()=>detail(current)
 $('#close').onclick=()=>dialog.close()
 $('#about').onclick=()=>show('Sobre mí','<h2>Masha Pechenova</h2><p>Soy Masha, diseñadora gráfica sénior especializada en identidad visual, dirección artística y packaging.</p><p>En Balboa Comunicación desarrollo proyectos de branding, intervenciones gráficas para eventos, diseño web y contenidos para redes sociales. Trabajo desde el concepto hasta la producción.</p><button class="forward">Ver proyectos ↗</button>')
