@@ -3,7 +3,7 @@ main{min-height:540px;overflow:hidden;padding:0}
 main header,footer{margin:0 var(--pad)}
 main header{height:clamp(78px,7vw,125px);position:relative;z-index:1}
 .selection{display:flex;align-items:center}
-h1{font-size:clamp(22px,2vw,49px);margin:0;letter-spacing:-.04em}
+h1{font-size:clamp(22px,2vw,49px);margin:0;letter-spacing:-.016em}
 .role,.clock,footer{font-size:clamp(14px,1.05vw,22px);font-weight:500}
 .clock{position:static;transform:none}
 #cover{display:grid;place-items:center;isolation:isolate;overflow:visible;background:none;user-select:none;cursor:grab}
@@ -14,15 +14,13 @@ h1{font-size:clamp(22px,2vw,49px);margin:0;letter-spacing:-.04em}
 .slide:focus-visible{outline-offset:3px}
 .selection{align-self:center;gap:2vw;position:relative;margin:0 0 3svh}
 #caption{text-align:center;width:35vw;max-width:none;gap:.55rem;justify-items:center}
-#caption b{font-size:clamp(30px,3.55vw,89px);letter-spacing:-.04em;line-height:1;transition:transform .28s ease-out}
+#caption b{font-size:clamp(30px,3.55vw,89px);letter-spacing:-.016em;line-height:1;transition:transform .28s ease-out}
 #caption:hover b{text-decoration:none}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   #caption:hover b{transform:scale(1.025)}
 }
-body,dialog{letter-spacing:-.015em}
-#caption small,.card small{letter-spacing:0}
-h2{font-size:clamp(39px,7.5vw,169px);letter-spacing:-.045em}
-p{font-size:clamp(23px,2.55vw,68px);letter-spacing:-.025em}
+h2{font-size:clamp(39px,7.5vw,169px)}
+p{font-size:clamp(23px,2.55vw,68px)}
 .card b{font-size:1.42em}
 .forward{font-size:1.88em}
 #caption small{font-size:clamp(14px,1.13vw,22px)}
@@ -30,6 +28,9 @@ p{font-size:clamp(23px,2.55vw,68px);letter-spacing:-.025em}
 .selection button:not(#caption){justify-content:center;width:48px;transition:translate .3s}
 #prev:hover{translate:-5px}#next:hover{translate:5px}
 footer{height:clamp(70px,6vw,124px);padding:0;flex-wrap:nowrap;gap:0;position:relative;font-variant-numeric:tabular-nums}
+.drag-hint{display:flex;align-items:center;gap:.55em}
+.drag-hint svg{width:1.15em;height:1.15em}
+.drag-hint svg:first-child{transform:rotate(180deg)}
 #strip{position:absolute;transform:translateX(-50%);width:auto;gap:0}
 #strip button{height:44px;width:22px;justify-content:center;outline-offset:0}
 #strip img{display:none}
@@ -50,4 +51,10 @@ h1{font-size:clamp(15px,4.45vw,23px)}
 .selection svg{width:28px}
 footer{font-size:12px}
 #strip button{width:15px}
+}
+@media(max-width:360px){
+  main header{font-size:12px}
+  nav{gap:2.5vw}
+  #strip button{width:11px}
+  .drag-hint{gap:.3em}
 }

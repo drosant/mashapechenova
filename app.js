@@ -81,17 +81,18 @@ function show(title,html){
   $('#close').focus()
   if(!reduced.matches)article.animate([{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],{duration:350})
 }
+const forwardArrow = '<svg class="up" aria-hidden="true"><use href="#arrow"/></svg>'
 function detail(i){
   select(i)
   const p=projects[current], next=(current+1)%projects.length
   const images=p.rows.map(row=>'<div class="gallery">'+row.map(id=>'<img loading="lazy" src="'+asset(id)+'" alt="'+descriptions[id]+'">').join('')+'</div>').join('')
-  show('Proyecto '+number(current+1)+' / '+number(projects.length),'<h2>'+p.name+'</h2><p>'+p.text+'</p>'+p.work+'<br>'+p.credit+'<br><br>'+images+'<button class="forward">Siguiente · '+projects[next].name+' ↗</button>')
+  show('Proyecto '+number(current+1)+' / '+number(projects.length),'<h2>'+p.name+'</h2><p>'+p.text+'</p>'+p.work+'<br>'+p.credit+'<br><br>'+images+'<button class="forward">Siguiente · '+projects[next].name+forwardArrow+'</button>')
   $('.forward').onclick=()=>detail(next)
 }
 $('#caption').onclick=()=>detail(current)
 $('#close').onclick=()=>dialog.close()
-$('#about').onclick=()=>show('Sobre mí','<h2>Masha Pechenova</h2><p>Soy Masha, diseñadora gráfica sénior especializada en identidad visual, dirección artística y packaging.</p><p>En Balboa Comunicación desarrollo proyectos de branding, intervenciones gráficas para eventos, diseño web y contenidos para redes sociales. Trabajo desde el concepto hasta la producción.</p><button class="forward">Ver proyectos ↗</button>')
-article.addEventListener('click',e=>{if(e.target.matches('.forward') && $('#heading').textContent==='Sobre mí')$('#index').click()})
+$('#about').onclick=()=>show('Sobre mí','<h2>Masha Pechenova</h2><p>Soy Masha, diseñadora gráfica sénior especializada en identidad visual, dirección artística y packaging.</p><p>En Balboa Comunicación desarrollo proyectos de branding, intervenciones gráficas para eventos, diseño web y contenidos para redes sociales. Trabajo desde el concepto hasta la producción.</p><button class="forward">Ver proyectos'+forwardArrow+'</button>')
+article.addEventListener('click',e=>{if(e.target.closest('.forward') && $('#heading').textContent==='Sobre mí')$('#index').click()})
 $('#index').onclick=()=>{
   show('Índice de proyectos','<div class="grid">'+projects.map(p=>'<button class="card"><img src="'+asset(p.cover)+'" alt=""><b>'+p.name+'</b><small>'+p.work+'</small></button>').join('')+'</div>')
   document.querySelectorAll('.card').forEach((el,i)=>el.onclick=()=>detail(i))
