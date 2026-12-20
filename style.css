@@ -16,7 +16,11 @@ nav i{width:.82em;height:.82em;background:conic-gradient(currentColor 0 100%) 0 
 svg{width:2em;height:2em}
 .up{transform:rotate(-45deg)}
 nav svg{width:1.15em;height:1.15em;margin-left:-.25em}
-nav button:hover,#caption:hover b,#close:hover{text-decoration:underline;text-underline-offset:.18em}
+#close{-webkit-tap-highlight-color:transparent}
+#close:focus{outline:none}
+#close:active{opacity:.6}
+nav button:hover,#caption:hover b,#close:focus-visible{text-decoration:underline;text-underline-offset:.18em}
+@media(hover:hover){#close:hover{text-decoration:underline;text-underline-offset:.18em}}
 .brand{height:10vw;margin:1.1vw 0 2.5vw}
 h1{font:700 12vw/.8 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;white-space:nowrap;margin:0 0 0 -.055em;transform-origin:left center;width:max-content;flex:none}
 #mark{width:9.6vw;height:9.6vw;fill:currentColor;position:absolute;right:var(--pad);transition:transform .85s cubic-bezier(.2,.8,.2,1)}
