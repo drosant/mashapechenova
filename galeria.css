@@ -1,12 +1,13 @@
 :root{--pad:2.5vw;--paper:#f5f4ef}
-main{min-height:540px;overflow:hidden;padding:0}
+html,body{overflow:hidden;overscroll-behavior-y:none}
+main{min-height:0;overflow:hidden;padding:0}
 main header,footer{margin:0 var(--pad)}
 main header{height:clamp(78px,7vw,125px);position:relative;z-index:1}
 .selection{display:flex;align-items:center}
 h1{font-size:clamp(22px,2vw,49px);margin:0;letter-spacing:-.016em}
 .role,.clock,footer{font-size:clamp(14px,1.05vw,22px);font-weight:500}
 .clock{position:static;transform:none}
-#cover{display:grid;place-items:center;isolation:isolate;overflow:visible;background:none;user-select:none;cursor:grab}
+#cover{display:grid;place-items:center;isolation:isolate;overflow:visible;background:none;user-select:none;cursor:grab;touch-action:pinch-zoom}
 #cover:active,#cover:active button{cursor:grabbing}
 .slide{position:absolute;width:min(26vw,38svh);height:min(33vw,48svh);overflow:hidden;will-change:transform;box-shadow:0 10px 24px #25150812;backface-visibility:hidden}
 #cover .slide img{object-position:center;pointer-events:none;transform:none}
