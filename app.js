@@ -90,7 +90,14 @@ function detail(i){
   $('.forward').onclick=()=>detail(next)
 }
 $('#caption').onclick=()=>detail(current)
-$('#close').onclick=()=>dialog.close()
+$('#close').onclick=e=>{
+  dialog.close()
+  // Pointer users don't need a visible focus ring on the restored gallery slide.
+  // Keep the native focus restoration for keyboard and assistive technology users.
+  if(e.detail>0 && document.activeElement?.classList.contains('slide')){
+    document.activeElement.blur()
+  }
+}
 $('#about').onclick=()=>show('Sobre mí','<h2>Masha Pechenova</h2><p>Soy Masha, diseñadora gráfica sénior especializada en identidad visual, dirección artística y packaging.</p><p>En Balboa Comunicación desarrollo proyectos de branding, intervenciones gráficas para eventos, diseño web y contenidos para redes sociales. Trabajo desde el concepto hasta la producción.</p><button class="forward">Ver proyectos'+forwardArrow+'</button>')
 article.addEventListener('click',e=>{if(e.target.closest('.forward') && $('#heading').textContent==='Sobre mí')$('#index').click()})
 $('#index').onclick=()=>{
