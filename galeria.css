@@ -11,13 +11,7 @@ h1{font-size:clamp(22px,2vw,49px);margin:0;letter-spacing:-.016em}
 .slide{position:absolute;width:min(26vw,38svh);height:min(33vw,48svh);overflow:hidden;will-change:transform;box-shadow:0 10px 24px #25150812;backface-visibility:hidden}
 #cover .slide img{object-position:center;pointer-events:none;transform:none}
 #cover .slide:hover img{transform:scale(1.055)}
-.slide{-webkit-tap-highlight-color:transparent}
-.slide:focus{outline:none}
-#cover:has(.slide:focus-visible) + .selection #caption b{
-  text-decoration:underline;
-  text-decoration-thickness:2px;
-  text-underline-offset:.14em;
-}
+.slide:focus-visible{outline-offset:3px}
 .selection{align-self:center;gap:2vw;position:relative;margin:0 0 3svh}
 #caption{text-align:center;width:35vw;max-width:none;gap:.55rem;justify-items:center}
 #caption b{font-size:clamp(30px,3.55vw,89px);letter-spacing:-.016em;line-height:1;transition:transform .28s ease-out}
